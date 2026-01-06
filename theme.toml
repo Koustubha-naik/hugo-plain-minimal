@@ -1,0 +1,11 @@
+name = "hugo-plain-minimal"
+license = "MIT"
+licenselink = "https://opensource.org/licenses/MIT"
+description = "A clean, minimal Hugo theme with no frameworks."
+homepage = ""
+tags = ["minimal", "simple", "clean"]
+features = ["responsive", "gallery", "markdown"]
+min_version = "0.100.0"
+
+[author]
+  name = "Koustubha Naik"

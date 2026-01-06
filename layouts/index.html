@@ -1,0 +1,16 @@
+{{ define "main" }}
+<section class="gallery">
+  {{ range .Site.Params.gallery }}
+    <figure class="gallery-item">
+      <img
+        src="{{ .image | relURL }}"
+        alt="{{ .message | default "Gallery image" }}"
+        loading="lazy"
+      />
+      {{ with .message }}
+        <figcaption class="message">{{ . }}</figcaption>
+      {{ end }}
+    </figure>
+  {{ end }}
+</section>
+{{ end }}

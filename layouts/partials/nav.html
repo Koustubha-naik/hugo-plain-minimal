@@ -1,0 +1,35 @@
+<nav class="nav" aria-label="Main navigation">
+  <div class="nav-header">
+    <a href="{{ "" | relURL }}" class="nav-title">
+      {{ .Site.Title | default "Home" }}
+    </a>
+
+    <button
+      class="nav-toggle"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+      aria-controls="nav-menu"
+      type="button"
+    >
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
+  </div>
+
+  {{ with .Site.Menus.main }}
+  <ul class="nav-list" id="nav-menu">
+    {{ range . }}
+      <li class="nav-item">
+        <a
+          href="{{ .URL | relURL }}"
+          class="nav-link {{ if $.IsMenuCurrent "main" . }}is-active{{ end }}"
+          {{ if $.IsMenuCurrent "main" . }}aria-current="page"{{ end }}
+        >
+          {{ .Name }}
+        </a>
+      </li>
+    {{ end }}
+  </ul>
+  {{ end }}
+</nav>

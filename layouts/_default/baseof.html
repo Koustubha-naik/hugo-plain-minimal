@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    {{ partial "head.html" . }}
+  </head>
+
+  <body>
+    <div class="site">
+      {{ partial "nav.html" . }}
+
+      <main class="content">
+        {{ block "main" . }}{{ end }}
+      </main>
+    </div>
+
+    {{ $gallery := resources.Get "js/gallery.js" | minify | fingerprint }}
+    <script src="{{ $gallery.RelPermalink }}" defer></script>
+
+    {{ $nav := resources.Get "js/nav.js" | minify | fingerprint }}
+    <script src="{{ $nav.RelPermalink }}" defer></script>
+
+  </body>
+</html>

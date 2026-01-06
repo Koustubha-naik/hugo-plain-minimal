@@ -1,0 +1,218 @@
+// single.scss
+// Calm, editorial layout for single pages
+
+.post {
+  max-width: 720px;
+
+  /* left-aligned but not glued to the edge */
+  margin-left: 0;
+  margin-right: auto;
+
+  /* consistent breathing room */
+  padding: 2.5rem 2rem;
+
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #222;
+
+  /* ---------------------------
+     Headings
+  ---------------------------- */
+
+  h1 {
+    margin-bottom: 1.75rem;
+    font-size: 2.2rem;
+    line-height: 1.25;
+    font-weight: 700;
+  }
+
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.25rem; }
+  h4 { font-size: 1.1rem; }
+
+  /* ---------------------------
+     Text
+  ---------------------------- */
+
+  p {
+    margin: 1.1rem 0;
+  }
+
+  a {
+    color: #0066cc;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: #004999;
+    }
+  }
+
+  /* ---------------------------
+     Lists
+  ---------------------------- */
+
+  ul,
+  ol {
+    margin: 1.25rem 0 1.25rem 1.5rem;
+
+    li {
+      margin: 0.4rem 0;
+    }
+  }
+
+  /* ---------------------------
+     Blockquote
+  ---------------------------- */
+
+  blockquote {
+    margin: 2.5rem 0;
+    padding: 1.25rem 1.75rem;
+    border-left: 4px solid #e0e0e0;
+    background: #fafafa;
+    color: #555;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  /* ---------------------------
+     Code
+  ---------------------------- */
+
+  code {
+    padding: 0.2em 0.4em;
+    font-size: 0.9em;
+    background: #f3f3f3;
+    border-radius: 4px;
+  }
+
+  pre {
+    margin: 2.5rem 0;
+    padding: 1.25rem;
+    overflow-x: auto;
+    background: #1e1e1e;
+    color: #f8f8f2;
+    border-radius: 6px;
+
+    code {
+      padding: 0;
+      background: none;
+      color: inherit;
+      font-size: 0.9rem;
+    }
+  }
+
+  /* ---------------------------
+     Horizontal rule
+  ---------------------------- */
+
+  hr {
+    margin: 3rem 0;
+    border: 0;
+    border-top: 1px solid #eee;
+  }
+}
+
+/* ---------------------------
+   🔥 Media (Images & Videos)
+   Uses render-image.html
+---------------------------- */
+
+.post-media {
+  margin: 2.5rem 0;
+  text-align: center;
+
+  img,
+  video {
+    max-width: 100%;
+    width: auto;
+    height: auto;
+
+    /* Prevent tall media from dominating */
+    max-height: 65vh;
+
+    object-fit: contain;
+
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+
+    border-radius: 6px;
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    color: #666;
+  }
+}
+
+.post-media--video {
+  position: relative;
+  padding-top: 56.25%; /* 16:9 */
+
+  iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    border: 0;
+    border-radius: 6px;
+  }
+}
+
+.post-media--short {
+  max-width: 360px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+
+/* ---------------------------
+   Tablet adjustments
+---------------------------- */
+
+@media (max-width: 900px) {
+  .post {
+    max-width: 680px;
+    padding: 2.25rem 1.75rem;
+  }
+}
+
+/* ---------------------------
+   Mobile adjustments
+---------------------------- */
+
+@media (max-width: 600px) {
+  .post {
+    max-width: 100%;
+    padding: 1.75rem 1.25rem;
+    font-size: 0.98rem;
+
+    h1 {
+      font-size: 1.85rem;
+    }
+  }
+
+  .post-media img,
+  .post-media video {
+    max-height: 55vh;
+  }
+}

@@ -1,0 +1,26 @@
+{{ define "main" }}
+
+{{ if .Content }}
+<section class="section-intro">
+  {{ .Content }}
+</section>
+{{ end }}
+
+{{ if .RegularPages }}
+<section class="list">
+  {{ range $index, $page := .RegularPages.ByWeight }}
+    <a href="{{ $page.RelPermalink }}" class="list-item">
+      <span class="list-number">
+        {{ printf "%02d" (add $index 1) }}
+      </span>
+      <span class="list-title">
+        {{ $page.Title }}
+      </span>
+    </a>
+  {{ end }}
+</section>
+{{ else }}
+<p>No content.</p>
+{{ end }}
+
+{{ end }}

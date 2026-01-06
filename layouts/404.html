@@ -1,0 +1,18 @@
+{{ define "main" }}
+
+<section class="not-found">
+  <img
+    src="{{ "gif/404.gif" | relURL }}"
+    alt="Page not found"
+    class="not-found-gif"
+  />
+
+  <h1>404</h1>
+  <p> The cat took it. We're negotiating</p>
+
+  <a href="{{ "" | relURL }}" class="home-link">
+    Go back home
+  </a>
+</section>
+
+{{ end }}

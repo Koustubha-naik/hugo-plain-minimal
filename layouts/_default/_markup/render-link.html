@@ -1,0 +1,53 @@
+{{- $url := .Destination -}}
+{{- $text := .Text | default "" -}}
+{{- $id := "" -}}
+{{- $isShort := in $url "youtube.com/shorts/" -}}
+
+{{- /* Embed ONLY when link text is empty */ -}}
+{{- if and (eq $text "") (or
+  (in $url "youtu.be/")
+  (in $url "youtube.com/watch")
+  (in $url "youtube.com/shorts/")
+) -}}
+
+  {{- /* Extract YouTube ID */ -}}
+  {{- if in $url "youtu.be/" -}}
+    {{- $path := index (split $url "youtu.be/") 1 -}}
+    {{- $id = index (split $path "?") 0 -}}
+
+  {{- else if in $url "youtube.com/shorts/" -}}
+    {{- $path := index (split $url "shorts/") 1 -}}
+    {{- $id = index (split $path "?") 0 -}}
+
+  {{- else -}}
+    {{- $query := index (split $url "v=") 1 -}}
+    {{- $id = index (split $query "&") 0 -}}
+  {{- end -}}
+
+  <figure class="post-media post-media--video{{ if $isShort }} post-media--short{{ end }}">
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/{{ $id }}"
+      title="YouTube video"
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen>
+    </iframe>
+
+    <figcaption>
+      <a href="{{ $url | safeURL }}" target="_blank" rel="noopener">
+        Watch on YouTube →
+      </a>
+    </figcaption>
+  </figure>
+
+{{- else -}}
+
+  <a
+    href="{{ $url | safeURL }}"
+    {{ with .Title }}title="{{ . }}"{{ end }}
+  >
+    {{ .Text | default $url }}
+  </a>
+
+{{- end -}}
